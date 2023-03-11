@@ -27,7 +27,7 @@ export default() => {
                         "value": 811,
                         "density": {
                             "enable": true,
-                            "value_area": 1500
+                            "value_area": 811
                         }
                     },
                     "line_linked": {
