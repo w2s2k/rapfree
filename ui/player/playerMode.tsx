@@ -9,7 +9,7 @@ import {
   export const playerMode: Record<
     number,
     {
-      interfacePlacement: InterfaceGridTemplateArea;
+      interfacePlacement: any;
       playListPlacement: PlayListPlacement;
       progressType: ProgressUI;
       volumeSliderPlacement?: VolumeSliderPlacement;

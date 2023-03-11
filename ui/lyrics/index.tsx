@@ -1,4 +1,5 @@
 
+import React, { MutableRefObject } from "react"
 import Lyrics from "./lyrics"
 import {getRandomSubject,getRandomWordBySubject} from './utility'
 import { useEffect, useState } from "react";
@@ -13,7 +14,7 @@ import defaultWords from './words.json';
 
 import { iterateArray } from '@/utility/random.generation';
 
-export default ({audioRef,isPlaying,appTime,duration,secondsEachWord})=>{
+export default ({audioRef,isPlaying,appTime,duration,secondsEachWord}:{audioRef:any,isPlaying:boolean,appTime:number,duration:GLfloat,secondsEachWord:number})=>{
     
     const [subject,setSubject] = useState("");
     const [words,setWords] = useState([]);
@@ -23,16 +24,15 @@ export default ({audioRef,isPlaying,appTime,duration,secondsEachWord})=>{
         console.log("CHANING SUBJECT")
         const randomSubject = getRandomSubject();
         const wordsBySubject = defaultWords.filter(word => word.subject === randomSubject)
-        const RandomWordsBySeconds = iterateArray(wordsBySubject,secondsEachWord,duration)
+        const RandomWordsBySeconds:any = iterateArray(wordsBySubject,secondsEachWord,duration)
         console.log({RandomWordsBySeconds,randomSubject,wordsBySubject})
         setSubject(randomSubject);
         setWords(RandomWordsBySeconds)
     }
 
     useEffect(() => {
-        alert(1)
         handleSubjectChange();
-        const randomStopText = randomPick(stopTexts);
+        const randomStopText:any = randomPick(stopTexts);
         setstopText(randomStopText)
       }, []);
 

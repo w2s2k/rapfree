@@ -8,7 +8,7 @@ const randomPick = (data:Array<{}>) => {
 };
 
 
-const iterateArray = (array,iteration,limit)=>{
+const iterateArray = (array:any,iteration:any,limit:any)=>{
 
 const iterations = Math.ceil(limit / iteration);
 const result = [];

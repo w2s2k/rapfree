@@ -10,14 +10,12 @@ import { useEffect, useRef, useState } from "react";
 import { playList } from "./playList";
 import {isMobile} from 'react-device-detect';
 
-export default function App({isPlaying, audioRef,setIsPlaying,seekTime, onEnded, onTimeUpdate, onLoadedData}) {
+export default function App({isPlaying, audioRef,setIsPlaying, onTimeUpdate, onLoadedData}:{isPlaying:any, audioRef:any,setIsPlaying:any, onTimeUpdate:any, onLoadedData:any}) {
   const [progressType, setProgressType] = useState<ProgressUI>("bar");
   const [playerPlacement, setPlayerPlacement] = useState<PlayerPlacement>(
     "bottom-left"
   );
-  const [interfacePlacement, setInterfacePlacement] = useState<
-    InterfaceGridTemplateArea
-  >(isMobile ? {
+  const [interfacePlacement, setInterfacePlacement] = useState<any>(isMobile ? {
       "artwork": "row1-2",
       "playList": "row1-3",
       "trackInfo": "row2-2",
@@ -38,18 +36,6 @@ export default function App({isPlaying, audioRef,setIsPlaying,seekTime, onEnded,
   const [width, setWidth] = useState("100vw");
   const [activeUI, setActiveUI] = useState<ActiveUI>({ all: true });
   
-  
-  const placement = {
-    interface: {
-      customComponentsArea: {
-        playerCustomComponent: "row1-10",
-      },
-    } as InterfacePlacement<11>,
-    /**
-     * you should set generic value of `InterfacePlacement` as interfaces max length for auto-complete aria type such as "row-1-10"
-     * generic value must plus 1 than interfaces length because of 0 index
-    */
-  };
 
   if (audioRef.current) {
     if (isPlaying) {
@@ -61,7 +47,6 @@ export default function App({isPlaying, audioRef,setIsPlaying,seekTime, onEnded,
 
   useEffect(() => {
     const audio = audioRef.current;
-    window.audio=audio
     const handlePlay = () => {
       setIsPlaying(true)
       console.log("Audio track started playing.");
@@ -72,11 +57,7 @@ export default function App({isPlaying, audioRef,setIsPlaying,seekTime, onEnded,
       console.log("Audio track was paused.");
     };
 
-    const handleEnded = () => {
-      alert("Audio track was Ended.");
-      setIsEnded(true)
-    };
-    const handleKeyDownSpace = (event)=>{
+    const handleKeyDownSpace = (event:any)=>{
       if (event.code === "Space") {
         // Perform your desired action here
         if(audio.paused){

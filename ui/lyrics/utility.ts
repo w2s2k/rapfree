@@ -1,6 +1,6 @@
 import randomPick from '@/utility/random.generation';
 import words from './words.json';
-const getRandomWordBySubject = (subject) =>{
+const getRandomWordBySubject = (subject:any) =>{
     const filteredWords = words.filter(word => word.subject === subject);
     /* console.log({filteredWords,subject}) */
     const randomWord = randomPick(filteredWords);
@@ -9,7 +9,7 @@ const getRandomWordBySubject = (subject) =>{
 }
   
   const getRandomSubject = ()=> {
-    const randomWord = randomPick(words)
+    const randomWord:any = randomPick(words)
     /* console.log("getRandomSubject",{randomWord,words}) */
     const randomSubject = randomWord.subject;
     /* console.log({randomSubject}) */

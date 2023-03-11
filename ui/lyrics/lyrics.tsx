@@ -1,17 +1,10 @@
-import  React, { useEffect, useState } from 'react';
+import  React from 'react';
 import Box from '@mui/material/Box';
-import Card from '@mui/material/Card';
-import {isMobile} from 'react-device-detect';
-
-import CardContent from '@mui/material/CardContent';
 
 import Typography from '@mui/material/Typography';
 import MovingText from 'react-moving-text'
-import RefreshIcon from '@mui/icons-material/Refresh';
-import { IconButton } from '@mui/material';
-
-import {getRandomWordFromSubject} from './utility'
-function getWordAtTime(words, time) {
+import { isMobile } from 'react-device-detect';
+function getWordAtTime(words:any, time:number) {
   for (let i = 0; i < words.length; i++) {
     if (words[i].start <= time && (i == words.length - 1 || time < words[i + 1].start)) {
       return words[i];
@@ -19,7 +12,7 @@ function getWordAtTime(words, time) {
   }
   return null;
 }
-export default function BasicCard({words,appTime}) {
+export default function BasicCard({words,appTime}:{words:any,appTime:number}) {
   const currentWord = getWordAtTime(words,appTime)
   
   console.log({currentWord})

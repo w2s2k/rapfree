@@ -32,16 +32,13 @@ export default () => {
       <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: "center",justifyContent: "center",p:3 }}>
         <Lyrics audioRef={audioRef} isPlaying={isPlaying} appTime={appTime} duration={duration} secondsEachWord={secondsEachWord} /> 
       </Box>
-      <div className={classes.player}>
-        <Player 
-          seekTime={seekTime} 
+      <Player 
           isPlaying={isPlaying} 
           audioRef={audioRef} 
           setIsPlaying={setIsPlaying} 
-          onTimeUpdate={(event) => setAppTime(event.target.currentTime)}
-          onLoadedData={(event) => setDuration(event.target.duration)}
+          onTimeUpdate={(event:any) => setAppTime(event.target.currentTime)}
+          onLoadedData={(event:any) => setDuration(event.target.duration)}
         />
-      </div>
     </div>
   )
 }
