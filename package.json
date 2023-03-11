@@ -1,0 +1,34 @@
+{
+  "private": true,
+  "scripts": {
+    "dev": "next",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.10.6",
+    "@emotion/styled": "^11.10.6",
+    "@mui/icons-material": "^5.11.11",
+    "@mui/material": "^5.11.12",
+    "@mui/styles": "^5.11.12",
+    "add": "^2.0.6",
+    "next": "latest",
+    "react": "^18.2.0",
+    "react-device-detect": "^2.2.3",
+    "react-dom": "^18.2.0",
+    "react-material-music-player": "^1.1.9",
+    "react-modern-audio-player": "^1.4.0-rc.2",
+    "react-moving-text": "^0.0.7",
+    "react-particles": "^2.9.3",
+    "react-random-interval-hook": "^0.1.4",
+    "react-tsparticles": "^2.9.3",
+    "tsparticles": "^2.9.3",
+    "tsparticles-preset-fire": "^2.9.3"
+  },
+  "devDependencies": {
+    "@types/node": "^18.11.5",
+    "@types/react": "^18.0.23",
+    "@types/react-dom": "^18.0.7",
+    "typescript": "^4.8.4"
+  }
+}
