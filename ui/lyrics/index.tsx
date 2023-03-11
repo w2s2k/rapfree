@@ -39,18 +39,18 @@ export default ({audioRef,isPlaying,appTime,duration,secondsEachWord}:{audioRef:
       console.log("NEW SUBJECT",{subject,appTime,words})
     return (
         <>
-            <Card sx={{ minWidth: isMobile ? "100vw" : "50vw",maxWidth: isMobile ? "100vw" : "50vw" }}>
-                <CardContent sx={{ display: 'flex',alignItems: "center",justifyContent: "center",minHeight: isMobile ? "auto" : "30vw" }}>
-                {!audioRef.current || appTime===-1 
+            <Card sx={{ }}>
+                <CardContent sx={{ display: 'flex',alignItems: "center",justifyContent: "center" }}>
+                {!audioRef.current && appTime===-1 
                     ?
-                    <Typography align="center" fontFamily="poppins" variant="h4" color="white">
+                    <Typography align="center" fontFamily="poppins" fontSize={isMobile ? "20px" :"20px" } color="white">
                         {stopText || <CircularProgress  color="inherit" size={"50px"} />}
                     </Typography>
                     :
                     isPlaying ? 
                     <Lyrics words={words} appTime={appTime}/> 
                     :
-                    <Typography align="center" fontFamily="poppins" variant="h4" color="white">
+                    <Typography align="center" fontFamily="poppins" fontSize={isMobile ? "20px" :"20px" }  color="white">
                         Why not playing?
                     </Typography>
                 }
