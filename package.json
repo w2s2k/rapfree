@@ -2,8 +2,8 @@
   "private": true,
   "scripts": {
     "dev": "next",
-    "build": "next build --no-lint",
-    "start": "next start"
+    "build": "next build",
+    "start": "NODE_ENV=production next start"
   },
   "dependencies": {
     "@emotion/react": "^11.10.6",

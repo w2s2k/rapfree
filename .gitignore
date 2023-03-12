@@ -38,3 +38,5 @@ jspm_packages
 .next
 
 /public/static/instrumentals
+
+/_static
