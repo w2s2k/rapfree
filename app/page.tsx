@@ -23,7 +23,7 @@ export default () => {
   const [duration, setDuration] = useState(90);
   const [seekTime, setSeekTime] = useState(0);
   const [secondsEachWord, setSecondsEachWord] = useState(7);
-  const [appTime, setAppTime] = useState(-1);
+  const [appTime, setAppTime] = useState(0);
   const audioRef = React.useRef(null);
 
   console.log({isPlaying,audio:audioRef.current,appTime,duration})
